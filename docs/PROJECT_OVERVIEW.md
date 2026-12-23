@@ -1,0 +1,42 @@
+# Project Overview
+
+## Purpose
+
+This project is a personalized birthday experience for Fabiola. It reuses the technical architecture and lessons of the original Birthday Experience while keeping a completely independent identity, data set and visual direction.
+
+The public project consists of three separate experiences:
+
+1. Guest experience: discover the celebration and submit a moderated birthday message with optional media.
+2. Private recipient experience: verify authorized access and reveal the approved album after the configured reveal conditions are met.
+3. Administration: moderate submissions, manage content and album publication, and control protected access.
+
+## Scope at the end of Phase 1
+
+- Visual references have been inventoried and analyzed.
+- The visual direction and principal asset are documented.
+- The reusable technical architecture is identified.
+- A Next.js/React/TypeScript implementation will remain a proposed stack, pending environment and dependency verification.
+- Supabase is an adaptable backend option, not an assumption about required infrastructure.
+- Backend services, authentication, database tables and credentials are not configured in Phase 1.
+
+## Requirements pending client confirmation
+
+- Exact celebrant details and public wording.
+- Reveal date and timezone.
+- Guest form fields and media limits.
+- Moderation workflow.
+- Private recipient authentication and recovery policy.
+- Retention and deletion rules.
+- Real traffic and hosting budget.
+- Domain and deployment date.
+
+No passwords or secrets are stored in project documentation.
+
+## Success criteria
+
+- The supplied `tarjeta-hbd.png` is the only principal card graphic.
+- The implementation follows the burgundy, blue-gray and warm-stone visual direction.
+- Mobile and desktop layouts preserve the card's 2:3 ratio.
+- Guest, recipient and administration responsibilities remain separated.
+- Public routes never expose private album data.
+- Tutorials and architecture documentation explain real implementation decisions.

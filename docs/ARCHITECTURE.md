@@ -4,7 +4,7 @@
 
 The Birthday Experience skill describes a Next.js App Router, React, TypeScript and Supabase implementation as an adaptable reference, not as a confirmed state of the new project.
 
-This project currently has no application dependencies or source directories. The architecture below is a proposal for approval before initialization.
+The project has a Next.js frontend prototype. Phase 3 will add server-side submission and persistence after an independent Supabase project has been created and configured.
 
 ## Recommended starting stack
 
@@ -19,7 +19,7 @@ This project currently has no application dependencies or source directories. Th
 | Supabase | PostgreSQL, Auth and private Storage if requirements justify them |
 | Vercel | Deployment platform if chosen by the client |
 
-No dependency should be installed until the Phase 1 configuration step is approved and the selected Next.js version is verified.
+The frontend dependencies are already installed. Backend dependencies will be added only when their implementation is introduced.
 
 ## Application boundaries
 
@@ -46,7 +46,7 @@ docs/
   tutorials/
 ```
 
-The exact structure can be adapted by the Next.js initializer and only after approval.
+The actual implementation can adapt this proposed structure to the existing `src/app`, `src/components` and `src/config` directories.
 
 ## Required separation
 
@@ -105,7 +105,7 @@ The final schema will be defined in Phase 3, but the initial model should separa
 - Upload intentions.
 - Reveal configuration.
 
-Detailed SQL, indexes and policies must wait for requirements and Supabase project configuration.
+The agreed media and retention requirements are recorded in [DATABASE.md](DATABASE.md). Detailed SQL, indexes and policies still need implementation and verification against the new Supabase project.
 
 ## What will be reused from the original
 

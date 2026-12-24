@@ -1,69 +1,110 @@
 import Image from "next/image";
+import Link from "next/link";
+import { CardEntrance } from "@/components/card-entrance";
+import { CelebrationConfetti } from "@/components/celebration-confetti";
+import { SiteHeader } from "@/components/site-header";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <CelebrationConfetti />
+      <SiteHeader />
+      <main>
+        <section className="hero section-shell" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="eyebrow">Faby turns twenty two!</p>
+            <h1 id="hero-title">
+              <span className="script-line hero-first-line">Older, Wiser &amp;</span>
+              <span className="script-line hero-hotter">HOTTER</span>
+              <span className="normal-line">THAN EVER</span>
+            </h1>
+            <p className="hero-lead">
+              Este pequeño rincón se llena con las palabras de quienes quieren celebrar a{" "}
+              <strong>Faby</strong>. Deja aquí una carta para abrir cuando llegue el momento.
+            </p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="/felicitaciones">
+                Dejar un recuerdo
+              </Link>
+            </div>
+            <div className="decoration-row hero-decoration" aria-hidden="true">
+              <Image src="/images/hat.png" alt="" width={600} height={713} sizes="76px" />
+            </div>
+          </div>
+
+          <div className="hero-card-column">
+            <CardEntrance />
+          </div>
+        </section>
+
+        <section className="nostalgia-section" id="nostalgia" aria-labelledby="nostalgia-title">
+          <div className="nostalgia-postcard">
+            <div className="nostalgia-card">
+              <p className="nostalgia-kicker">For the love of</p>
+              <h2 id="nostalgia-title">nostalgia</h2>
+            </div>
+            <div className="balloon-pair" role="img" aria-label="22">
+              <Image src="/images/balloon-22-transparent.png" alt="" width={1024} height={1536} sizes="100px" />
+              <Image src="/images/balloon-22-transparent.png" alt="" width={1024} height={1536} sizes="100px" />
+            </div>
+            <p>
+              Cada foto guarda una etapa. Cada palabra vuelve al lugar exacto
+              donde sucedió el recuerdo.
+            </p>
+          </div>
+          <div className="decoration-row" aria-hidden="true">
+            <Image src="/images/confetti.png" alt="" width={637} height={643} sizes="76px" />
+          </div>
+        </section>
+
+        <section className="brindis-section section-shell" aria-labelledby="brindis-title">
+          <div className="brindis-card">
+            <div className="brindis-copy">
+              <h2 id="brindis-title">Cheers</h2>
+              <p className="brindis-subtitle">por una nueva etapa</p>
+              <p className="brindis-description">
+                Brindemos por los recuerdos compartidos y por todos los momentos
+                bonitos que están por venir.
+              </p>
+              <Link className="button button-primary" href="/felicitaciones">
+                Deja tu brindis
+              </Link>
+            </div>
+            <div className="toast-glasses">
+              <Image
+                src="/images/wine.png"
+                alt="Dos copas de vino brindando"
+                width={1414}
+                height={2000}
+                sizes="(max-width: 760px) 50vw, 420px"
+              />
+            </div>
+          </div>
+          <div className="decoration-row toast-decoration" aria-hidden="true">
+            <Image src="/images/champagne.png" alt="" width={686} height={812} sizes="76px" />
+          </div>
+        </section>
+
+        <section className="wish-preview section-shell">
+          <div className="wish-preview-copy">
+            <p className="eyebrow">Para Fabiola</p>
+            <h2>Una palabra que permanezca.</h2>
+            <p>
+              Comparte un recuerdo, una anécdota o unas palabras desde el corazón.
+            </p>
+            <Link className="button button-primary" href="/felicitaciones">
+              Envía tu mensaje
+            </Link>
+          </div>
+          <blockquote className="quote-card">
+            <p>“Que esta nueva etapa conserve lo mejor de todo lo vivido.”</p>
+            <cite>Una palabra para Fabiola</cite>
+          </blockquote>
+          <div className="decoration-row wish-decorations" aria-hidden="true">
+            <Image src="/images/cake.png" alt="" width={635} height={667} sizes="76px" />
+          </div>
+        </section>
       </main>
-    </div>
+    </>
   );
 }

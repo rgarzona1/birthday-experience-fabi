@@ -21,8 +21,6 @@ The public project consists of three separate experiences:
 
 ## Requirements pending client confirmation
 
-- Exact celebrant details and public wording.
-- Reveal date and timezone.
 - Guest form fields and media limits.
 - Moderation workflow.
 - Private recipient authentication and recovery policy.
@@ -31,6 +29,10 @@ The public project consists of three separate experiences:
 - Domain and deployment date.
 
 No passwords or secrets are stored in project documentation.
+
+## Phase 2 prototype
+
+The current frontend includes the landing, a wishes form, a private-access mockup and an album preview. The configured age is 22; the test reveal date is December 23, 2026 in `America/El_Salvador`. The date and password are not enforced. The prototype does not transmit or store messages, and the sample album is publicly reachable until server-side protection is implemented.
 
 ## Success criteria
 

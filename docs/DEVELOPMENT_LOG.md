@@ -37,3 +37,64 @@ Frontend implementation remains pending approval.
 - The initial lint command scanned the project-local `.agents/` Skill and reported unrelated assets, so lint exclusions were added for `.agents/`, `references/` and `docs/`.
 - ESLint was corrected to `^9.39.5` for compatibility with `eslint-config-next@16.5.3`.
 - Turbopack was configured with the workspace root to avoid an unrelated parent lockfile warning.
+
+### Phase 2 - Frontend
+
+- Added 22 as the confirmed age and centralized it in `src/config/birthday.ts`.
+- Set the test reveal value to `2026-12-23T00:00:00-06:00` for the `America/El_Salvador` timezone.
+- Created the landing page and the `/felicitaciones`, `/privado` and `/album` routes.
+- Integrated `tarjeta-hbd.png` as the dominant 2:3 principal visual.
+- Implemented a local wishes success state, a test private-access state and a static album preview.
+- Added the burgundy, blue-gray, warm-stone and warm-paper design system.
+- Installed `framer-motion` and `lucide-react`.
+- Verified lint and production build.
+- Verified all four routes returned HTTP 200.
+- Reviewed the landing page in a desktop browser and at 390 x 844 px.
+- Tested private access with a placeholder password and confirmed navigation to `/album`.
+- Tested the wishes form and confirmed the local success state.
+
+### Visual corrections after mockup review
+
+- Replaced the original hero copy with the exact mural phrase:
+  "Older, Wiser & Hotter than ever".
+- Switched interface and body typography to Helvetica/Arial fallbacks.
+- Removed the "edición" concept from interface copy and routes where it was not present in supplied assets.
+- Kept calligraphic/script treatment for Fabiola and the supplied card.
+- Added two copies of `balloon.jpeg` in the hero to form 22.
+- Added a `For the love of nostalgia` section.
+- Reworked the toast section as "Un brindis por Fabi" and "Cheers por una nueva etapa".
+- Used `stickers2.png` for celebration and wine-glass artwork.
+- Reviewed full-page desktop and 390 px mobile screenshots.
+
+### Final sticker and mockup corrections
+
+- Replaced the original hero label with `Faby turns twenty two!`.
+- Applied calligraphy to `Older`, `Wiser` and `& Hotter`; kept `than ever` in Helvetica.
+- Added a transparent Schnauzer sticker positioned as a hat above `tarjeta-hbd.png`.
+- Added transparent balloon, confetti, star and sticker decorations around the principal card.
+- Converted the sticker sheets to transparent PNG assets.
+- Reworked nostalgia as a single stone/postcard composition with the text beside the heading.
+- Replaced the toast area with `Cheers` in calligraphy and `por una nueva etapa` in Helvetica.
+- Put both wine glasses inside the cheers block.
+- Removed the landing album and next-stage sections and all visible emoji.
+
+### Phase 2 - Prototype review
+
+- Continued refining the landing with the updated card, wine artwork, individual stickers, the 22 balloons inside the nostalgia postcard and a brief palette-colored confetti animation.
+- Clarified that the form does not send or store data, the private screen does not validate credentials or date, and the album is an unprotected preview containing examples.
+- Replaced the Framer Motion card entrance with a CSS animation gated by the reduced-motion preference from the first render.
+- Updated the Phase 2 tutorial to describe the current implementation and its limitations.
+- Backend, real authentication and protected media remain pending later phases.
+
+### Phase 2 - Letter form reference
+
+- Adapted the letter form to the supplied reference while preserving Faby's palette and typography.
+- Added an optional relationship field, a 2,000-character message and a local preview for up to five selected photos or videos.
+- Added an editable preview dialog and explicit notices that no content is sent or saved. Server-side validation, upload limits and storage remain future work.
+
+### Phase 3 - Requirements confirmed
+
+- A new Supabase project is needed; the project already connected to the tooling was not selected and has not been modified.
+- Confirmed the media limits from the reference: five files, 15 MB per photo, 50 MB and 60 seconds per video, and 100 MB total per letter.
+- Confirmed that submitted letters and media are retained until manually deleted.
+- Recorded the planned database and security boundaries. No backend, migrations, storage configuration or real submission has been implemented yet.

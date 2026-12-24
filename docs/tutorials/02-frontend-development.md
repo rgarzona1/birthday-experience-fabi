@@ -64,11 +64,11 @@ El desplazamiento `-06:00` corresponde a la fecha de prueba en El Salvador. Este
 
 `src/app/felicitaciones/page.tsx` presenta `WishForm`. El diseño toma como referencia un formulario con datos personales, mensaje, archivos opcionales y vista previa, adaptado a los colores y tipografías de este proyecto.
 
-En `src/components/wish-form.tsx` se solicita el nombre, una relación opcional y un mensaje de entre 10 y 2.000 caracteres. Se pueden seleccionar hasta cinco imágenes JPG, PNG o WebP y videos MP4, WebM o MOV para la demostración. Una selección nueva reemplaza la anterior; también se pueden quitar archivos individualmente.
+En `src/components/wish-form.tsx` se solicita el nombre, una relación opcional y un mensaje de entre 10 y 2.000 caracteres. Se pueden seleccionar hasta cinco imágenes JPG, PNG o WebP y videos MP4, WebM o MOV. Una selección nueva reemplaza la anterior; también se pueden quitar archivos individualmente. El navegador comprueba 15 MB por foto, 50 MB y 60 segundos por video, y 100 MB en total (1 MB = 1.000.000 bytes). Además, el backend de la Fase 3 repite la validación con el contenido real del archivo.
 
-Al pulsar «Ver mi carta», `handleSubmit` evita el envío normal, comprueba los datos y abre un diálogo con `showModal()`. El diálogo permite seguir editando o terminar la demostración; en este último caso se confirma que no se guardó ni envió contenido.
+Al pulsar «Ver mi carta», `handleSubmit` evita el envío normal, comprueba los datos y abre un diálogo con `showModal()`. La persona puede revisar la carta y confirmar el envío. El código de envío crea una intención idempotente, carga archivos directamente al bucket privado con tokens firmados y llama al endpoint que verifica y finaliza la carta.
 
-Las imágenes y videos se muestran con URL temporales creadas mediante `URL.createObjectURL`. Estas URL se liberan al reemplazar o quitar archivos, terminar la demostración o salir de la página. Todo permanece en el navegador; seleccionar archivos no los sube. Los límites de tamaño y duración, la validación del contenido real y el almacenamiento seguro se definirán e implementarán en fases posteriores.
+Las imágenes y videos se muestran con URL temporales creadas mediante `URL.createObjectURL`. Estas URL se liberan al reemplazar o quitar archivos, terminar el envío o salir de la página. **Estado actual:** las rutas, la carga y la validación existen en el código local, pero el flujo todavía depende de aplicar la migración de intenciones al proyecto Supabase. Hasta aplicar y verificar esa migración, no se debe tratar el envío como funcional.
 
 ### 4.4 Preparar el acceso de prueba
 
@@ -97,20 +97,21 @@ Si se solicita movimiento reducido, la tarjeta aparece directamente visible, inc
 - **Helvetica y caligrafía:** el texto común usa Helvetica con alternativas del sistema; los títulos decorativos usan una aproximación de caligrafía.
 - **Tarjeta suministrada:** se usa el archivo actualizado, sin crear una ilustración alternativa ni modificar su composición.
 - **Componentes separados:** encabezado, tarjeta, confeti y formulario tienen responsabilidades independientes.
-- **Sin servicios remotos:** el formulario y el acceso son prototipos locales. Supabase y la validación del servidor corresponden a fases posteriores.
+- **Carga directa a Storage:** los archivos se cargan con una autorización temporal para no reenviar hasta 100 MB a una función Next.js. La clave privilegiada solo se usa en el servidor.
+- **Integración Supabase:** el formulario ahora crea una intención, carga archivos con autorización temporal y finaliza la carta mediante la API de Fase 3. La verificación integrada se documenta en el tutorial de backend.
 - **Sin dependencia adicional para confeti:** la animación breve se realiza con CSS y se desactiva para movimiento reducido.
 
 ## 6. Errores encontrados y soluciones
 
 - **Tarjeta anterior en caché:** se utilizó el nombre `tarjeta-hbd-schnauzer.png` para la imagen actualizada y se centralizó su ruta en la configuración.
-- **Apariencia de guardado real:** el formulario ahora indica antes y después de la prueba que no envía ni almacena el contenido.
+- **Errores de envío:** el formulario muestra los errores que devuelven los endpoints. El flujo se verificó con datos sintéticos; las cartas se guardan privadas y pendientes de moderación.
 - **Posible confusión sobre privacidad:** las pantallas de acceso y álbum indican que son prototipos sin protección; la seguridad real queda pendiente.
 - **Movimiento reducido:** la entrada anterior de Framer Motion podía comenzar antes de aplicar la preferencia; se sustituyó por una animación CSS condicionada desde el primer renderizado.
 
 ## 7. Ejercicio
 
 1. Inicia el servidor y abre `/`, `/felicitaciones`, `/privado` y `/album`.
-2. Escribe un mensaje, selecciona una imagen y pulsa «Ver mi carta». Vuelve a editar, termina la demostración y verifica que el resultado advierte que no se guardó.
+2. Escribe un mensaje y selecciona una imagen de prueba. Revisa el resumen en el diálogo y, si repites el envío, usa datos sintéticos. La integración se probó con una carta sin medios y con una imagen PNG.
 3. En `/privado`, escribe cualquier valor y abre la vista de prueba del álbum.
 4. Cambia el ancho de la ventana a 320 px y después a escritorio; comprueba que no se corte contenido.
 5. Activa movimiento reducido en el navegador o sistema y recarga la portada. Confirma que no aparece el confeti y que la tarjeta está visible.
@@ -121,8 +122,8 @@ Si se solicita movimiento reducido, la tarjeta aparece directamente visible, inc
 - [x] Tarjeta actual y recursos proporcionados integrados.
 - [x] Navegación y estado local del formulario.
 - [x] Diseño adaptable y opciones de movimiento reducido.
-- [x] Mensajes explícitos de que no hay guardado ni protección real.
-- [ ] Envío, almacenamiento multimedia y validación de servidor: fase 3.
+- [x] Mensajes de error en el envío y pantallas de prototipo sin protección.
+- [ ] Aplicar la migración de intenciones de Fase 3 y verificar el envío integrado.
 - [ ] Autenticación, autorización y protección del álbum: fase 4.
 - [ ] Aprobación visual final del cliente.
 

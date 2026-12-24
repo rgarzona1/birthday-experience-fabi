@@ -4,7 +4,7 @@
 
 The Birthday Experience skill describes a Next.js App Router, React, TypeScript and Supabase implementation as an adaptable reference, not as a confirmed state of the new project.
 
-The project has a Next.js frontend prototype. Phase 3 will add server-side submission and persistence after an independent Supabase project has been created and configured.
+The project has a Next.js frontend prototype and an independent Supabase project. Phase 3 adds server-side submission and persistence; both migrations are now applied, and synthetic end-to-end submission tests pass.
 
 ## Recommended starting stack
 
@@ -19,7 +19,7 @@ The project has a Next.js frontend prototype. Phase 3 will add server-side submi
 | Supabase | PostgreSQL, Auth and private Storage if requirements justify them |
 | Vercel | Deployment platform if chosen by the client |
 
-The frontend dependencies are already installed. Backend dependencies will be added only when their implementation is introduced.
+The frontend dependencies are installed. Backend dependencies are being added alongside their implementation.
 
 ## Application boundaries
 
@@ -95,7 +95,7 @@ The actual implementation can adapt this proposed structure to the existing `src
 
 ## Proposed data areas
 
-The final schema will be defined in Phase 3, but the initial model should separate:
+The current schema and remaining Phase 3 work are documented in [DATABASE.md](DATABASE.md). The initial model separates:
 
 - Profiles or roles.
 - Celebration settings.
@@ -105,7 +105,7 @@ The final schema will be defined in Phase 3, but the initial model should separa
 - Upload intentions.
 - Reveal configuration.
 
-The agreed media and retention requirements are recorded in [DATABASE.md](DATABASE.md). Detailed SQL, indexes and policies still need implementation and verification against the new Supabase project.
+The first migration and private bucket are deployed. The submission-intent migration and its functions are prepared locally but still need to be applied and verified against the new Supabase project.
 
 ## What will be reused from the original
 

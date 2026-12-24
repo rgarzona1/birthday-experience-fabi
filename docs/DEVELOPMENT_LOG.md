@@ -98,3 +98,30 @@ Frontend implementation remains pending approval.
 - Confirmed the media limits from the reference: five files, 15 MB per photo, 50 MB and 60 seconds per video, and 100 MB total per letter.
 - Confirmed that submitted letters and media are retained until manually deleted.
 - Recorded the planned database and security boundaries. No backend, migrations, storage configuration or real submission has been implemented yet.
+
+### Phase 3 - Database foundation
+
+- Confirmed the MCP connection points to project `zppvoxyqvdaeqmfwepww`; inspected its initially empty public schema, migration history and buckets.
+- Applied `supabase/migrations/20261224165635_create_letters.sql` and verified RLS, role privileges, validation constraints and the default pending status. Test inserts were rolled back; both tables remain empty.
+- Added browser feedback for the agreed decimal-megabyte file sizes, total size and video duration. Browser validation does not replace server verification.
+- Created the private `letter-media` bucket through the Storage API and checked its settings. `.env.local` is configured locally and is ignored by Git; no key values are included in this log.
+- At this checkpoint, real submissions and server-side media checks were still pending.
+
+### Phase 3 - Submission implementation (initial checkpoint)
+
+- Installed `@supabase/supabase-js`, `zod`, `file-type` and `mediainfo.js`.
+- Added bounded, same-origin API endpoints for idempotent upload intents and submission finalization. The browser uploads directly with signed Storage tokens; the server verifies file signatures, actual sizes, total size and video duration before recording the letter as pending.
+- Added a database-backed submission rate limit, per-intent verification-attempt cap, and a scheduled expired-upload cleanup route protected by `CRON_SECRET`.
+- Confirmed `.env.local` has the expected project URL and required keys without printing their values; confirmed it is ignored by Git.
+- Verified videos of 60 seconds and 61 seconds with the MediaInfo WASM parser.
+- `npm run lint` and `npm run build` pass.
+- At this checkpoint, applying the second migration was blocked because the MCP required authentication. This was resolved in the follow-up below; no remote change or real submission test had succeeded yet.
+
+### Phase 3 - Migration and integration verification
+
+- Reauthenticated the `supabase-fabi` MCP connection and confirmed its project URL exactly matches `https://zppvoxyqvdaeqmfwepww.supabase.co`.
+- Applied the submission-intent migration remotely as version `20261224191541` (`add_letter_submission_intents`) and renamed the local migration file to match the remote version and migration name.
+- Verified both migrations, all four tables, RLS on the submission tables, no `anon`/`authenticated` table access, service-role-only execution for the three security-definer functions, and the private bucket's configured media limits.
+- Completed synthetic no-media and signed-PNG submissions, verified idempotent retry behavior, then removed the two test letters, media object, submission intents and synthetic rate-limit row. Confirmed all four tables are empty afterward.
+- Confirmed the cleanup endpoint rejects an unauthenticated request with HTTP 503 because `CRON_SECRET` is not configured locally. The secret still needs to be configured in the deployment environment; deployed cron execution and recipient/admin access remain unverified.
+- The current local `.env.local` now contains a `CRON_SECRET` and remains ignored by Git. An unauthenticated request returns HTTP 401; an authenticated local cleanup returned HTTP 200 with zero intents and objects removed. The Vercel CLI is unavailable and no Vercel project is linked here, so production environment configuration remains pending.

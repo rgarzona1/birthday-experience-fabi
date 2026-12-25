@@ -15,8 +15,8 @@ export default function Home() {
             <p className="eyebrow">Faby turns twenty two!</p>
             <h1 id="hero-title">
               <span className="script-line hero-first-line">Older, Wiser &amp;</span>
-              <span className="script-line hero-hotter">HOTTER</span>
-              <span className="normal-line">THAN EVER</span>
+              <span className="script-line hero-hotter">Hotter</span>
+              <span className="script-line hero-first-line">than ever</span>
             </h1>
             <p className="hero-lead">
               Este pequeño rincón se llena con las palabras de quienes quieren celebrar a{" "}
@@ -28,7 +28,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="decoration-row hero-decoration" aria-hidden="true">
-              <Image src="/images/hat.png" alt="" width={600} height={713} sizes="76px" />
+              <Image src="/images/hat.png" alt="" width={600} height={713} sizes="(max-width: 760px) 70px, 92px" />
             </div>
           </div>
 
@@ -53,7 +53,7 @@ export default function Home() {
             </p>
           </div>
           <div className="decoration-row" aria-hidden="true">
-            <Image src="/images/confetti.png" alt="" width={637} height={643} sizes="76px" />
+            <Image className="decoration-larger" src="/images/confetti.png" alt="" width={637} height={643} sizes="(max-width: 760px) 82px, 108px" />
           </div>
         </section>
 
@@ -81,7 +81,7 @@ export default function Home() {
             </div>
           </div>
           <div className="decoration-row toast-decoration" aria-hidden="true">
-            <Image src="/images/champagne.png" alt="" width={686} height={812} sizes="76px" />
+            <Image className="decoration-larger" src="/images/champagne.png" alt="" width={686} height={812} sizes="(max-width: 760px) 82px, 108px" />
           </div>
         </section>
 
@@ -101,7 +101,7 @@ export default function Home() {
             <cite>Una palabra para Fabiola</cite>
           </blockquote>
           <div className="decoration-row wish-decorations" aria-hidden="true">
-            <Image src="/images/cake.png" alt="" width={635} height={667} sizes="76px" />
+            <Image src="/images/cake.png" alt="" width={635} height={667} sizes="(max-width: 760px) 70px, 92px" />
           </div>
         </section>
       </main>

@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="wordmark" href="/" aria-label="Ir al inicio">
-        <span className="wordmark-mark" aria-hidden="true">F</span>
+        <Image className="wordmark-mark" src="/images/faby-navbar.webp" alt="" width={192} height={192} />
         <span>
           <small>Celebramos a</small>
           <strong>Fabiola</strong>

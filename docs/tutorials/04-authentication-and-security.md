@@ -12,7 +12,7 @@ Permitir que Faby abra el álbum con una contraseña y que un administrador gest
 2. Desde el panel, el administrador establece una contraseña de al menos 12 caracteres para el álbum. El servidor guarda solo un hash scrypt con sal, no la contraseña.
 3. Después de la fecha de apertura, Faby introduce esa contraseña. El servidor verifica tanto la contraseña como la fecha antes de permitir el acceso a las cartas visibles.
 4. Las sesiones van en cookies cifradas, `HttpOnly`, `SameSite=Strict` y, en producción, `Secure`. Duran como máximo una hora. Al cambiar la contraseña del álbum, las sesiones anteriores de Faby dejan de funcionar.
-5. Las cartas se leen en páginas y sus archivos se entregan mediante enlaces firmados de cinco minutos. Un enlace emitido puede seguir funcionando hasta vencer incluso si la carta se archiva o elimina.
+5. Las cartas se leen en páginas y sus archivos se entregan mediante enlaces firmados de cinco minutos. En el álbum cada carta aparece como un sobre; al abrirlo, se vuelve a consultar la página para obtener enlaces recientes. La carta muestra la textura de papel y conserva los archivos adjuntos. Un enlace emitido puede seguir funcionando hasta vencer incluso si la carta se archiva o elimina.
 
 Los endpoints privados verifican la autorización en el servidor y responden con `no-store`. Las operaciones de escritura comprueban el origen; los intentos de acceso tienen un límite persistente por dirección. La RLS y los permisos impiden que los roles públicos lean las tablas directamente.
 

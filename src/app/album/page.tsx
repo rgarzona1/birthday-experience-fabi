@@ -11,9 +11,9 @@ async function AlbumContent() {
   return (
     <>
       <SiteHeader />
-      <main className="private-content">
-        <header className="private-content-heading">
-          <div><h1>Los recuerdos de Fabiola</h1><p>Un álbum lleno de palabras para ti.</p></div>
+      <main className="private-content recipient-content">
+        <header className="private-content-heading recipient-heading">
+          <div><h1>For the love of nostalgia</h1><p>Las palabras no son suficientes, pero aqui estan algunas de las personas que te aman...</p></div>
           <PrivateSignout />
         </header>
         <PrivateLettersList />

@@ -1,6 +1,6 @@
 # Tutorial 03 — Base de datos y backend
 
-> **En curso:** las migraciones, el backend y las validaciones ya están implementados. Se aplicó la migración de intenciones al proyecto remoto y se verificaron permisos, RLS y el flujo integrado con datos sintéticos. Falta configurar `CRON_SECRET` en despliegue; el acceso privado al álbum y la moderación pertenecen a fases posteriores.
+> **Estado actual:** las migraciones, el backend y las validaciones están implementados. Se verificaron envíos sintéticos en producción; falta verificar la ejecución programada de `CRON_SECRET`. La Fase 4 cambia el estado predeterminado a `approved` y añade acceso privado local, aún sin desplegar. Este tutorial conserva los pasos históricos de la Fase 3.
 
 ## 1. Objetivo
 
@@ -43,16 +43,23 @@ El segundo comando compila Next.js y también ejecuta la comprobación de TypeSc
 12. Se completaron envíos sintéticos sin medios y con un PNG subido mediante URL firmada. El reintento idempotente devolvió el estado completado.
 13. Se eliminaron las dos cartas de prueba, el objeto PNG, las intenciones y el rate limit sintético. Se comprobó que las cuatro tablas quedaron vacías y que el bucket seguía privado.
 14. Se verificaron `npm run lint` y `npm run build`; ambos finalizaron correctamente.
-15. Se verificó la tarea local de limpieza: sin bearer devolvió HTTP 401; con `CRON_SECRET` local respondió HTTP 200 y no encontró cargas expiradas. Falta configurar y probar la variable en Vercel.
+15. Se verificó la tarea local de limpieza: sin bearer devolvió HTTP 401; con `CRON_SECRET` local respondió HTTP 200 y no encontró cargas expiradas.
+16. Se enviaron los cambios al repositorio y, tras un redeploy realizado por el usuario, la portada y `/felicitaciones` respondieron HTTP 200 en Vercel.
+17. En producción, el endpoint rechazó datos incompletos con HTTP 400 y el cron rechazó una petición sin autorización con HTTP 401. Una carta sintética sin archivos se guardó con estado pendiente y después se eliminaron únicamente esa carta y su intención; se verificó que ambas desaparecieron.
+18. Se probó desde el navegador la selección, vista previa y envío de un PNG sintético en producción. La intención, la carga firmada y la finalización respondieron HTTP 200; se verificó que la carta estaba pendiente de moderación.
+19. Se enviaron videos sintéticos a los endpoints de producción: uno de un segundo se aceptó y registró correctamente; uno de 61 segundos se rechazó con HTTP 400. En ambas pruebas se comprobó la eliminación de sus objetos y registros sintéticos.
+20. El usuario informó que configuró `CRON_SECRET` en Vercel. El cron rechazó tanto una petición sin autorización como una con un bearer incorrecto con HTTP 401. La ejecución automática aún no se ha verificado.
 
 ## 5. Código y decisiones
 
-La tabla de cartas comienza con estado pendiente:
+La migración inicial creó cartas con estado pendiente:
 
 ```sql
 moderation_status text not null default 'pending'
   check (moderation_status in ('pending', 'approved', 'rejected'))
 ```
+
+La migración de Fase 4 sustituyó ese valor predeterminado por `approved`: ya no hay aprobación manual. Consulta [Tutorial 04](04-authentication-and-security.md).
 
 La tabla de medios relaciona cada archivo con una carta, impide posiciones duplicadas y limita tamaños y duración registrados. Los roles públicos no reciben privilegios sobre las tablas. La eliminación de una carta con medios relacionados se bloquea, porque borrar una fila no elimina automáticamente un objeto de Storage.
 
@@ -75,7 +82,7 @@ Los tokens de carga son credenciales temporales. Las direcciones usadas para el 
 
 ## 6. Errores y limitaciones
 
-La conexión MCP inicial apuntaba a otro proyecto; se registró y autenticó una conexión independiente para el proyecto objetivo. Se confirmó que la URL remota coincide con la configuración esperada antes de aplicar la migración. La vista del álbum sigue siendo un ejemplo sin protección real.
+La conexión MCP inicial apuntaba a otro proyecto; se registró y autenticó una conexión independiente para el proyecto objetivo. Se confirmó que la URL remota coincide con la configuración esperada antes de aplicar la migración. El acceso protegido de Fase 4 aún no está desplegado.
 
 ## 7. Ejercicio
 
@@ -89,9 +96,11 @@ Inspecciona la migración y explica por qué una clave foránea con `on delete r
 - [x] Límites básicos comprobados en el navegador.
 - [x] Aplicar y verificar `supabase/migrations/20261224191541_add_letter_submission_intents.sql` en el proyecto remoto.
 - [x] Completar pruebas sintéticas de carta, carga de imagen firmada e idempotencia con el proyecto conectado; eliminar los datos temporales.
-- [ ] Configurar `CRON_SECRET` en el entorno de despliegue y verificar la limpieza programada.
+- [x] Configurar `CRON_SECRET` en Vercel, según informó el usuario.
+- [x] Verificar en producción un PNG, un video válido y el rechazo de un video de 61 segundos; retirar sus datos sintéticos.
+- [ ] Verificar la ejecución programada de limpieza en Vercel.
 - [x] Código local de envío idempotente, validación de medios y límites contra abuso implementado.
 
 ## 9. Resultado
 
-Existe una base de datos con acceso público bloqueado, un bucket privado y un flujo de envío integrado que pasó pruebas sintéticas. La fase 3 aún requiere configurar `CRON_SECRET` en el entorno desplegado y verificar la limpieza programada. El álbum privado y la autenticación pertenecen a las fases posteriores.
+Existe una base de datos con acceso público bloqueado, un bucket privado y un flujo de envío que pasó pruebas sintéticas con y sin medios en producción. La limpieza programada sigue pendiente de verificación. El acceso privado de Fase 4 está implementado localmente, pero aún no está desplegado.

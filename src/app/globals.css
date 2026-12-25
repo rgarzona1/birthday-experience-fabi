@@ -17,6 +17,90 @@
   box-sizing: border-box;
 }
 
+.private-content {
+  width: min(1120px, calc(100% - 40px));
+  margin: 3rem auto 6rem;
+}
+
+.private-content-heading,
+.private-list-heading,
+.private-pagination,
+.private-letter-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.private-content h1 {
+  font-family: var(--script);
+  color: var(--wine);
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 1;
+}
+
+.password-settings {
+  margin: 3rem 0;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--stone);
+  border-radius: 1rem;
+}
+
+.password-settings h2,
+.private-letters h2 {
+  font-size: 1.5rem;
+}
+
+.private-letter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.private-letter {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid rgba(68, 19, 23, 0.18);
+  border-radius: 1rem;
+  background: var(--white);
+}
+
+.private-letter h3 {
+  color: var(--wine);
+  font-size: 1.25rem;
+}
+
+.private-letter header p,
+.private-letter time {
+  color: #594e4f;
+  font-size: 0.875rem;
+}
+
+.private-letter-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 1rem 0;
+}
+
+.private-letter-media {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.private-letter-media img,
+.private-letter-media video {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.private-letter-actions {
+  justify-content: flex-start;
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -125,3 +125,26 @@ Frontend implementation remains pending approval.
 - Completed synthetic no-media and signed-PNG submissions, verified idempotent retry behavior, then removed the two test letters, media object, submission intents and synthetic rate-limit row. Confirmed all four tables are empty afterward.
 - Confirmed the cleanup endpoint rejects an unauthenticated request with HTTP 503 because `CRON_SECRET` is not configured locally. The secret still needs to be configured in the deployment environment; deployed cron execution and recipient/admin access remain unverified.
 - The current local `.env.local` now contains a `CRON_SECRET` and remains ignored by Git. An unauthenticated request returns HTTP 401; an authenticated local cleanup returned HTTP 200 with zero intents and objects removed. The Vercel CLI is unavailable and no Vercel project is linked here, so production environment configuration remains pending.
+
+### Phase 3 - Production deployment check
+
+- Pushed the existing Phase 1 and 2 commits and the Phase 3 implementation to GitHub. After the user redeployed in Vercel, the production landing page and `/felicitaciones` returned HTTP 200.
+- The production intent endpoint rejected an invalid request with HTTP 400, and the cleanup endpoint rejected an unauthenticated request with HTTP 401.
+- A synthetic production submission without media completed successfully and was verified as pending moderation. Its exact test intent and letter were deleted, and their absence was verified afterward.
+- The user reports configuring `CRON_SECRET` in Vercel. Automatic cron execution and production media uploads remain unverified; recipient and admin access remain prototypes.
+
+### Phase 3 - Production media verification
+
+- Submitted a synthetic PNG from the production form in a browser. The signed upload and finalization returned HTTP 200 and the letter was pending moderation; the test letter, intent, metadata and object were removed and their cleanup verified.
+- Submitted a synthetic one-second MP4 to the production API and verified its recorded duration and pending status. A synthetic 61-second MP4 was rejected with HTTP 400. Both test objects and associated records were removed and cleanup verified.
+- A production cron request with an incorrect bearer returned HTTP 401. Automatic execution remains unverified; the configured schedule is `0 0 * * *` in UTC. No Vercel CLI or authenticated dashboard is available in this environment.
+
+### Phase 4 - Private access implementation and verification
+
+- Confirmed the product decision: no manual approval; new letters become eligible for the album automatically after the reveal. Administrators may archive, restore and delete.
+- Applied private-access migration `20261224211300` to the confirmed project. Verified RLS, public-role restrictions, service-role-only function execution and the `approved` default. The older production UI can still describe manual review until the application is deployed.
+- Implemented local Supabase Auth administrator login, encrypted sessions, recipient password access and rotation, rate-limited logins, paginated private album, signed media and retryable deletion.
+- With temporary synthetic accounts and content, verified rejected and successful logins, authorized listing, automatic approval, signed media, archive/restore, password rotation and a deletion retry from `deleting`. Checked same-origin rejection and `no-store`; all synthetic accounts, rows and objects were removed and their absence verified.
+- Checked authenticated admin and album rendering at 375 and 1440 px with keyboard focus and no horizontal overflow. A real Storage failure, the pre-reveal state and production Phase 4 deployment were not tested.
+- Supabase advisor reported intentional RLS-without-public-policy notices and disabled leaked-password protection. The real administrator, Vercel variables, deployment, production verification and scheduled cron check remain pending.
+- On December 25, the user confirmed that the administrator account and both Phase 4 Production variables had been configured; successful production authentication and cron execution still require verification.

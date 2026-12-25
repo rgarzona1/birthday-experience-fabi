@@ -6,9 +6,11 @@ This project is a personalized birthday experience for Fabiola. It reuses the te
 
 The public project consists of three separate experiences:
 
-1. Guest experience: discover the celebration and submit a moderated birthday message with optional media.
+1. Guest experience: discover the celebration and submit a private birthday message with optional media.
 2. Private recipient experience: verify authorized access and reveal the approved album after the configured reveal conditions are met.
-3. Administration: moderate submissions, manage content and album publication, and control protected access.
+3. Administration: archive, restore or delete submissions and control protected access.
+
+New submissions are eligible for the album automatically after the reveal; there is no manual approval step.
 
 ## Scope at the end of Phase 1
 
@@ -30,9 +32,11 @@ The public project consists of three separate experiences:
 
 No passwords or secrets are stored in project documentation.
 
-## Phase 2 prototype
+## Current implementation
 
-The current frontend includes the landing, a wishes form, a private-access mockup and an album preview. The configured age is 22; the test reveal date is December 23, 2026 in `America/El_Salvador`. The date and password are not enforced. The prototype does not transmit or store messages, and the sample album is publicly reachable until server-side protection is implemented.
+The deployed application accepts and stores private submissions. The configured age is 22 and the test reveal date remains December 23, 2026 in `America/El_Salvador`. The private-access and administrator implementation has passed synthetic local tests but is not yet deployed. Its database migration is applied: new submissions are approved automatically, even though the deployed site can still describe manual review.
+
+The user reports configuring the real administrator and Vercel environment; production deployment and verification remain pending. See [Tutorial 04](tutorials/04-authentication-and-security.md).
 
 ## Success criteria
 

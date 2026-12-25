@@ -1,10 +1,10 @@
-# Security and privacy — Phase 3 preparation
+# Security and privacy
 
 ## Current status
 
-Submission endpoints and server-side media verification are implemented and the required migrations are applied to Supabase. Synthetic integration tests passed for a no-media letter, a signed PNG upload and an idempotent retry; test rows and the uploaded object were removed afterward. The recipient screen and album remain frontend demonstrations: they do not authenticate users or protect an album.
+Submission and server-side media verification are deployed. Phase 4 private access is implemented locally, its migration is applied, and synthetic authenticated tests passed. The user reports configuring real credentials; the Phase 4 application is not yet deployed or verified.
 
-The confirmed project has four empty tables with RLS enabled and no anonymous or authenticated table privileges on the submission tables, and a private `letter-media` bucket. Table privileges, function execution grants and bucket settings were checked against the deployed project.
+The confirmed project has six RLS-enabled tables and a private `letter-media` bucket. Public roles have no table privileges; private-access functions are restricted to `service_role`. RLS without public policies is intentional for these server-only tables.
 
 ## Requirements for submissions
 
@@ -12,7 +12,7 @@ The confirmed project has four empty tables with RLS enabled and no anonymous or
 - Verify actual file size and type and enforce video duration before accepting a submission. Handle unsupported and unverifiable files explicitly.
 - Use private storage and unpredictable object paths. A temporary upload authorization is a credential: do not log it or expose it beyond its intended recipient.
 - Protect public submission endpoints against abuse with a persistent, monitored rate limit and a trusted proxy configuration.
-- Make retries idempotent and distinguish incomplete uploads, pending moderation and finalized submissions.
+- Make retries idempotent and distinguish incomplete uploads from finalized submissions.
 - The local API code limits new intents to five per hashed client address per hour and verification to five attempts per intent.
 - Reconcile temporary objects and partial failures. A database transaction cannot roll back a Storage upload.
 - Avoid logging messages, file contents, credentials and signed URLs.
@@ -20,10 +20,15 @@ The confirmed project has four empty tables with RLS enabled and no anonymous or
 
 ## Retention and deletion
 
-Confirmed letters and media are to be retained until manually deleted. An authorized deletion workflow must cover both the database and Storage, report partial failures and provide reconciliation. Temporary or abandoned uploads need their own expiration policy.
+Confirmed letters and media are retained until manually deleted. The local administrator workflow first hides a letter, removes its Storage objects, then removes database records. A partial failure remains hidden and can be retried. Temporary or abandoned uploads have a separate expiration policy.
 
 The scheduled cleanup route needs `CRON_SECRET` set in the deployment environment. It expires abandoned upload intents; confirmed letters and media remain until manually deleted.
 
-## Remaining phases
+## Private access and remaining work
 
-Phase 3 still needs the deployment `CRON_SECRET` configured and cleanup verified in the deployed environment. Phase 4 must implement and test administrative authentication, moderation, recipient authorization and protected media access. Security of the future system cannot be inferred from the current frontend or from policies that have not been deployed and tested.
+- The administrator authenticates with Supabase Auth and is restricted by `ADMIN_USER_ID`. The recipient uses a salted scrypt password hash, without a Supabase account. Changing it invalidates prior recipient sessions.
+- Encrypted HTTP-only sessions last at most one hour. Private endpoints check authorization, return `no-store`, and use persistent per-address login limits; mutating requests require the same origin. Album access also checks the reveal date.
+- Signed media URLs are credentials valid for five minutes and may continue working until expiry after a letter is archived or deleted. Do not share or log them.
+- The new database default is already `approved`, while the existing production application may still describe review until Phase 4 is deployed. Nothing is publicly readable through database grants or the private bucket.
+- The user reports configuring a real administrator and `PRIVATE_SESSION_SECRET` in Vercel; verify access after deployment using [Tutorial 04](tutorials/04-authentication-and-security.md). The scheduled cron execution remains unverified.
+- Supabase's security advisor reports leaked-password protection disabled. Enable it if available on the project's plan; use a strong unique administrator password regardless. See [Supabase password security](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).

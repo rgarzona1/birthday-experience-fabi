@@ -4,7 +4,7 @@
 
 The Birthday Experience skill describes a Next.js App Router, React, TypeScript and Supabase implementation as an adaptable reference, not as a confirmed state of the new project.
 
-The project has a Next.js frontend prototype and an independent Supabase project. Phase 3 adds server-side submission and persistence; both migrations are now applied, and synthetic end-to-end submission tests pass.
+The project has an independent Supabase project. Submission and private-access migrations are applied; the Phase 4 interface and authorization are implemented locally and have passed synthetic integration tests, but are not yet deployed.
 
 ## Recommended starting stack
 
@@ -27,7 +27,7 @@ The frontend dependencies are installed. Backend dependencies are being added al
 app/
   (guest)/                 Public landing and message submission
   recipient/               Private recipient access and reveal
-  admin/                   Moderation and administration
+  admin/                   Private administration
   api/                     Server-only actions or route handlers
 
 src/
@@ -67,9 +67,9 @@ The actual implementation can adapt this proposed structure to the existing `src
 ### Administration
 
 - Authenticated and role-restricted administration.
-- Submission moderation.
+- Archiving, restoring and deleting letters; new submissions become visible automatically after the reveal.
 - Media and album management.
-- Explicit audit of sensitive actions.
+- Sensitive-action audit logging remains an operational improvement, not a current feature.
 
 ## Server-side data flow
 
@@ -95,17 +95,9 @@ The actual implementation can adapt this proposed structure to the existing `src
 
 ## Proposed data areas
 
-The current schema and remaining Phase 3 work are documented in [DATABASE.md](DATABASE.md). The initial model separates:
+The current schema is documented in [DATABASE.md](DATABASE.md). It separates letters, media, upload intentions, rate limits and recipient password settings. The administrator uses a Supabase Auth account identified by `ADMIN_USER_ID`; the recipient has no account. The reveal date remains in application configuration.
 
-- Profiles or roles.
-- Celebration settings.
-- Guest submissions.
-- Submission media.
-- Moderation state.
-- Upload intentions.
-- Reveal configuration.
-
-The first migration and private bucket are deployed. The submission-intent migration and its functions are prepared locally but still need to be applied and verified against the new Supabase project.
+All three migrations and the private bucket are deployed. The user reports configuring the real administrator and session secret; the local Phase 4 application has not yet been deployed and verified.
 
 ## What will be reused from the original
 

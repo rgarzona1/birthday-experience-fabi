@@ -243,7 +243,7 @@ export function WishForm() {
         <span className="success-icon"><Check size={22} aria-hidden="true" /></span>
         <div>
           <h2>Tu carta fue enviada</h2>
-          <p>Quedó guardada de forma privada y pendiente de revisión antes de aparecer en el álbum.</p>
+          <p>Quedó guardada de forma privada para aparecer en el álbum cuando esté disponible.</p>
           <Link className="button button-outline" href="/">Volver al inicio</Link>
         </div>
       </div>
@@ -312,7 +312,7 @@ export function WishForm() {
 
         {checkingMedia && <p className="letter-disclaimer" role="status">Comprobando archivos...</p>}
         {error && <p className="letter-error" role="alert">{error}</p>}
-        <p className="letter-disclaimer">Al enviar, tu carta quedará privada y pendiente de revisión. No se publicará automáticamente.</p>
+        <p className="letter-disclaimer">Al enviar, tu carta quedará privada y aparecerá automáticamente en el álbum cuando esté disponible.</p>
         <div className="letter-actions">
           <Link className="button button-outline" href="/">Cancelar</Link>
           <button className="button button-primary" type="submit" disabled={checkingMedia}>Ver mi carta</button>
@@ -350,7 +350,7 @@ export function WishForm() {
               </div>
             )}
           </article>
-          <p className="letter-disclaimer">Tu carta se guardará de forma privada y quedará pendiente de revisión.</p>
+          <p className="letter-disclaimer">Tu carta se guardará de forma privada y aparecerá en el álbum cuando esté disponible.</p>
           {submissionStep && <p className="letter-disclaimer" role="status">{submissionStep}</p>}
           {error && <p className="letter-error" role="alert">{error}</p>}
           <div className="letter-actions">

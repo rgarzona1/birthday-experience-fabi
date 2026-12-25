@@ -2,7 +2,7 @@
 
 ## Current status
 
-Submission and server-side media verification are deployed. Phase 4 private access is implemented locally, its migration is applied, and synthetic authenticated tests passed. The user reports configuring real credentials; the Phase 4 application is not yet deployed or verified.
+Submission, server-side media verification and Phase 4 private access are deployed. The migration is applied and synthetic local authenticated tests passed. The user confirmed administrator and recipient access in production.
 
 The confirmed project has six RLS-enabled tables and a private `letter-media` bucket. Public roles have no table privileges; private-access functions are restricted to `service_role`. RLS without public policies is intentional for these server-only tables.
 
@@ -29,6 +29,6 @@ The scheduled cleanup route needs `CRON_SECRET` set in the deployment environmen
 - The administrator authenticates with Supabase Auth and is restricted by `ADMIN_USER_ID`. The recipient uses a salted scrypt password hash, without a Supabase account. Changing it invalidates prior recipient sessions.
 - Encrypted HTTP-only sessions last at most one hour. Private endpoints check authorization, return `no-store`, and use persistent per-address login limits; mutating requests require the same origin. Album access also checks the reveal date.
 - Signed media URLs are credentials valid for five minutes and may continue working until expiry after a letter is archived or deleted. Do not share or log them.
-- The new database default is already `approved`, while the existing production application may still describe review until Phase 4 is deployed. Nothing is publicly readable through database grants or the private bucket.
-- The user reports configuring a real administrator and `PRIVATE_SESSION_SECRET` in Vercel; verify access after deployment using [Tutorial 04](tutorials/04-authentication-and-security.md). The scheduled cron execution remains unverified.
+- The database default is `approved`; public database roles cannot read the tables and the bucket is private.
+- The user confirmed configuring a real administrator and `PRIVATE_SESSION_SECRET` in Vercel, signing in and accessing the album. See [Tutorial 04](tutorials/04-authentication-and-security.md). The scheduled cron execution remains unverified.
 - Supabase's security advisor reports leaked-password protection disabled. Enable it if available on the project's plan; use a strong unique administrator password regardless. See [Supabase password security](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).

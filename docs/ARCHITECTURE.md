@@ -4,7 +4,7 @@
 
 The Birthday Experience skill describes a Next.js App Router, React, TypeScript and Supabase implementation as an adaptable reference, not as a confirmed state of the new project.
 
-The project has an independent Supabase project. Submission and private-access migrations are applied; the Phase 4 interface and authorization are implemented locally and have passed synthetic integration tests, but are not yet deployed.
+The project has an independent Supabase project. Submission and private-access migrations are applied; Phase 4 is deployed, and the user confirmed administrator and recipient access.
 
 ## Recommended starting stack
 
@@ -97,7 +97,7 @@ The actual implementation can adapt this proposed structure to the existing `src
 
 The current schema is documented in [DATABASE.md](DATABASE.md). It separates letters, media, upload intentions, rate limits and recipient password settings. The administrator uses a Supabase Auth account identified by `ADMIN_USER_ID`; the recipient has no account. The reveal date remains in application configuration.
 
-All three migrations and the private bucket are deployed. The user reports configuring the real administrator and session secret; the local Phase 4 application has not yet been deployed and verified.
+All three migrations, the private bucket and the Phase 4 application are deployed. The user confirmed the administrator and recipient login flows and tested management actions; scheduled cleanup still needs verification.
 
 ## What will be reused from the original
 

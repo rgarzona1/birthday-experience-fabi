@@ -148,3 +148,10 @@ Frontend implementation remains pending approval.
 - Checked authenticated admin and album rendering at 375 and 1440 px with keyboard focus and no horizontal overflow. A real Storage failure, the pre-reveal state and production Phase 4 deployment were not tested.
 - Supabase advisor reported intentional RLS-without-public-policy notices and disabled leaked-password protection. The real administrator, Vercel variables, deployment, production verification and scheduled cron check remain pending.
 - On December 25, the user confirmed that the administrator account and both Phase 4 Production variables had been configured; successful production authentication and cron execution still require verification.
+
+### Phase 4 - Production deployment
+
+- Pushed application commit `c2fd5a1`; Vercel reported a successful deployment and the Supabase Preview check passed.
+- The public pages and admin login returned HTTP 200; both private letter APIs returned HTTP 401 without a session and `no-store`. An incorrect admin login returned 401, a cross-origin login returned 403, and the cron rejected an unauthenticated request with 401.
+- The user confirmed signing into the administrator panel, setting the recipient password and opening the album in production. The password setting's existence was independently confirmed without reading its value.
+- The user reported successfully testing archive, restore and deletion manually in production. The user also reported the cron as active with a next run scheduled; this does not establish that an automatic run succeeded. An actual Storage failure remains unverified.

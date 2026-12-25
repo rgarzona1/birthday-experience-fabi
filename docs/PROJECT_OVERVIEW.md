@@ -34,9 +34,9 @@ No passwords or secrets are stored in project documentation.
 
 ## Current implementation
 
-The deployed application accepts and stores private submissions. The configured age is 22 and the test reveal date remains December 23, 2026 in `America/El_Salvador`. The private-access and administrator implementation has passed synthetic local tests but is not yet deployed. Its database migration is applied: new submissions are approved automatically, even though the deployed site can still describe manual review.
+The deployed application accepts and stores private submissions. The configured age is 22 and the test reveal date remains December 23, 2026 in `America/El_Salvador`. Private access and administration are deployed, and the user confirmed administrator and recipient access. New submissions are approved automatically.
 
-The user reports configuring the real administrator and Vercel environment; production deployment and verification remain pending. See [Tutorial 04](tutorials/04-authentication-and-security.md).
+The user reports configuring the real administrator and Vercel environment and successfully testing management actions. Automatic cron execution still needs verification. See [Tutorial 04](tutorials/04-authentication-and-security.md).
 
 ## Success criteria
 

@@ -31,7 +31,7 @@ The database enforces relationships, valid states and uniqueness on the first de
 - No direct public reading of letters, metadata or storage objects.
 - Only `approved` content is available in the album, after the reveal and authentication.
 - Browser clients must not receive service-role credentials.
-- Administrative and recipient access have passed synthetic local integration tests but are not yet deployed or configured for real users.
+- Administrative and recipient access have passed synthetic local integration tests and are deployed; the user confirmed both real access flows.
 - RLS, table grants and service-role-only execution were verified in the target database. Bucket privacy and size/type limits were also verified.
 - `vercel.json` schedules daily cleanup of expired upload intents. The task requires a server-side `CRON_SECRET` to be configured in the deployment environment before it can run.
 

@@ -1,6 +1,6 @@
 # Tutorial 04 — Autenticación y álbum privado
 
-> **Estado:** la migración está aplicada y los flujos locales pasaron pruebas sintéticas. El usuario informó que configuró la cuenta y las variables de producción; falta verificar el despliegue y el acceso real.
+> **Estado:** la Fase 4 está desplegada. El usuario confirmó el acceso al administrador y al álbum en producción. La ejecución automática del cron aún no está verificada.
 
 ## 1. Objetivo
 
@@ -20,7 +20,7 @@ Los endpoints privados verifican la autorización en el servidor y responden con
 
 En `/admin/panel`, el administrador puede archivar, restaurar o eliminar definitivamente. Archivar oculta el contenido del álbum; restaurar vuelve a mostrarlo. Eliminar primero marca la carta como `deleting`, luego borra los objetos de Storage y finalmente los metadatos y la carta. Si una operación falla, la carta permanece oculta y el panel permite reintentar.
 
-La migración `supabase/migrations/20261224211300_add_private_access.sql` aplica estos estados y el nuevo valor predeterminado `approved`. Está aplicada al proyecto remoto. Hasta desplegar Fase 4, el sitio publicado todavía puede mostrar el texto antiguo de revisión aunque las cartas nuevas se guarden como aprobadas.
+La migración `supabase/migrations/20261224211300_add_private_access.sql` aplica estos estados y el nuevo valor predeterminado `approved`. Está aplicada al proyecto remoto.
 
 ## 4. Preparar la cuenta y Vercel
 
@@ -52,11 +52,15 @@ El asesor de seguridad de Supabase indicó que la protección contra contraseña
 - Carta sintética aprobada por defecto, archivo privado con enlace firmado, archivado, restauración y reintento de eliminación desde estado `deleting` verificados.
 - Respuestas privadas `no-store` y rechazo de escritura de origen distinto verificados.
 - Panel y álbum autenticados comprobados a 375 y 1440 px, sin desbordamiento horizontal y con foco mediante teclado.
-- Usuarios, carta, archivo, configuración y límites sintéticos eliminados después de las pruebas. No se simuló un fallo real de Storage ni se probó la Fase 4 desplegada.
+- Usuarios, carta, archivo, configuración y límites sintéticos eliminados después de las pruebas. No se simuló un fallo real de Storage.
+- Despliegue de Fase 4 completado. Las rutas privadas devolvieron `401` sin sesión y `no-store`; un inicio con credenciales incorrectas devolvió `401` y un origen distinto `403`.
+- El usuario confirmó que pudo entrar al panel, configurar la contraseña y abrir el álbum en producción. El usuario observó que el cron figura como activo con una próxima ejecución, pero no confirmó un resultado de ejecución.
+- El usuario confirmó que probó manualmente el archivado, la restauración y la eliminación en producción y que funcionaron correctamente.
 
 ## 6. Pendientes
 
-- [x] Crear el administrador real y configurar `ADMIN_USER_ID` y `PRIVATE_SESSION_SECRET` en Vercel, según informó el usuario; falta comprobarlos mediante el acceso desplegado.
-- [ ] Publicar el código de Fase 4 y comprobar el acceso y la administración en producción.
+- [x] Crear el administrador real y configurar `ADMIN_USER_ID` y `PRIVATE_SESSION_SECRET` en Vercel, según informó el usuario.
+- [x] Publicar la Fase 4 y comprobar los accesos del administrador y del álbum; la comprobación autenticada fue realizada por el usuario.
+- [x] Verificar en producción archivado, restauración y borrado: el usuario informó que realizó la prueba manualmente.
 - [ ] Confirmar la ejecución programada en **Vercel → Schedules → Cron Jobs → View Logs**. El horario configurado es `0 0 * * *` UTC; en El Salvador corresponde a las 18:00. En Hobby puede ejecutarse durante esa hora.
 - [ ] Revisar periódicamente accesos, protección de contraseñas y recuperación operativa. No hay un registro de auditoría de acciones administrativas implementado.

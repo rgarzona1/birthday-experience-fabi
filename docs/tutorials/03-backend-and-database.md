@@ -1,6 +1,6 @@
 # Tutorial 03 — Base de datos y backend
 
-> **Estado actual:** las migraciones, el backend y las validaciones están implementados. Se verificaron envíos sintéticos en producción; falta verificar la ejecución programada de `CRON_SECRET`. La Fase 4 cambia el estado predeterminado a `approved` y añade acceso privado local, aún sin desplegar. Este tutorial conserva los pasos históricos de la Fase 3.
+> **Estado actual:** las migraciones, el backend y las validaciones están implementados. Se verificaron envíos sintéticos en producción; falta verificar la ejecución programada de `CRON_SECRET`. La Fase 4 cambia el estado predeterminado a `approved` y añade acceso privado desplegado. Este tutorial conserva los pasos históricos de la Fase 3.
 
 ## 1. Objetivo
 
@@ -82,7 +82,7 @@ Los tokens de carga son credenciales temporales. Las direcciones usadas para el 
 
 ## 6. Errores y limitaciones
 
-La conexión MCP inicial apuntaba a otro proyecto; se registró y autenticó una conexión independiente para el proyecto objetivo. Se confirmó que la URL remota coincide con la configuración esperada antes de aplicar la migración. El acceso protegido de Fase 4 aún no está desplegado.
+La conexión MCP inicial apuntaba a otro proyecto; se registró y autenticó una conexión independiente para el proyecto objetivo. Se confirmó que la URL remota coincide con la configuración esperada antes de aplicar la migración.
 
 ## 7. Ejercicio
 
@@ -103,4 +103,4 @@ Inspecciona la migración y explica por qué una clave foránea con `on delete r
 
 ## 9. Resultado
 
-Existe una base de datos con acceso público bloqueado, un bucket privado y un flujo de envío que pasó pruebas sintéticas con y sin medios en producción. La limpieza programada sigue pendiente de verificación. El acceso privado de Fase 4 está implementado localmente, pero aún no está desplegado.
+Existe una base de datos con acceso público bloqueado, un bucket privado y un flujo de envío que pasó pruebas sintéticas con y sin medios en producción. La limpieza programada sigue pendiente de verificación. El acceso privado de Fase 4 está desplegado.
